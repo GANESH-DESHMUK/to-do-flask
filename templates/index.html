@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<form action="/add" method="POST">
+    <input name="title" placeholder="Title" required>
+    <input name="description" placeholder="Description">
+    <input type="date" name="due_date">
+    <select name="priority">
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+    </select>
+    <button>Add</button>
+</form>
+
+<table>
+<tr>
+<th>Task</th><th>Due</th><th>Priority</th><th>Status</th><th>Action</th>
+</tr>
+
+{% for t in tasks %}
+<tr>
+<td>{{ t[1] }}</td>
+<td>{{ t[3] }}</td>
+<td>{{ t[4] }}</td>
+<td>{{ t[5] }}</td>
+<td>
+<a href="/complete/{{ t[0] }}">✔</a>
+<a href="/delete/{{ t[0] }}">❌</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

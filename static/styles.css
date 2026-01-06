@@ -1,0 +1,4 @@
+body { font-family: Arial; width: 70%; margin: auto; }
+table { width: 100%; border-collapse: collapse; }
+td, th { border: 1px solid #ccc; padding: 8px; }
+th { background: #f2f2f2; }
